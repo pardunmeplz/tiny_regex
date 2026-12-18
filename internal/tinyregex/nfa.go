@@ -21,7 +21,7 @@ func literalNfa(value rune) NFA {
 	return out
 }
 
-func concatinationNfa(left NFA, right NFA) NFA {
+func concatenationNfa(left NFA, right NFA) NFA {
 	out := NFA{left.Start, right.Accept}
 	left.Accept.Epsilons[right.Start] = struct{}{}
 	return out
@@ -59,7 +59,7 @@ func thompsonConstruction(node Node) NFA {
 	case LITERAL:
 		return literalNfa(node.value)
 	case CONCAT:
-		return concatinationNfa(thompsonConstruction(*node.Left), thompsonConstruction(*node.Right))
+		return concatenationNfa(thompsonConstruction(*node.Left), thompsonConstruction(*node.Right))
 	case ALT:
 		return alterationNfa(thompsonConstruction(*node.Left), thompsonConstruction(*node.Right))
 	case REPEAT:

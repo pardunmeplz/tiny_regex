@@ -43,16 +43,16 @@ func regex(parserState *ParserState) Node {
 }
 
 func alternation(parserState *ParserState) Node {
-	out := concatination(parserState)
+	out := concatenation(parserState)
 	for pending(parserState) && peek(parserState) == '|' {
 		advance(parserState)
-		right := concatination(parserState)
+		right := concatenation(parserState)
 		left := out
 		out = Node{ALT, ' ', &left, &right}
 	}
 	return out
 }
-func concatination(parserState *ParserState) Node {
+func concatenation(parserState *ParserState) Node {
 	out := repetition(parserState)
 	for pending(parserState) && peek(parserState) != '|' && peek(parserState) != ')' {
 		right := repetition(parserState)

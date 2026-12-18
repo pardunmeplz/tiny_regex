@@ -19,6 +19,6 @@ type Node struct {
 }
 
 const (
-	MISSING_GROUP_END = "Expected closing paranthesis ')'"
+	MISSING_GROUP_END = "Expected closing parenthesis ')'"
 	UNEXPECTED_CHAR   = "Unexpected character %s"
 )
