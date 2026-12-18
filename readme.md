@@ -6,6 +6,8 @@ Given regexes `R` and `S`, the tool returns `true` if there exists at least one 
 
 The implementation is built on automata theory: parse each pattern into an AST, build ε-NFAs via Thompson construction, then search the product automaton for a reachable accepting configuration.
 
+TODO: just explore if a product automaton search on a DFA would have been easier, and if so, we can do NFA to DFA and run on that instead
+
 ## Pipeline
 
 ```
